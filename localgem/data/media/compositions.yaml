@@ -1,0 +1,493 @@
+# Growth Media Compositions for Genome-Scale Metabolic Models
+#
+# This file defines standard growth media compositions for constraining
+# exchange reaction bounds during FBA simulations.
+#
+# Units:
+#   - All flux values are in mmol/gDW/h (millimoles per gram dry weight per hour)
+#   - Negative values indicate uptake (import into cell)
+#   - Default values assume typical bacterial growth conditions
+#
+# Conventions:
+#   - Exchange reaction IDs follow BiGG database nomenclature
+#   - Compartment suffix "_e" indicates extracellular compartment
+#   - Water and protons are typically set unlimited (-1000) as they
+#     are not rate-limiting under physiological conditions
+#
+# References:
+#   - BiGG Models Database: http://bigg.ucsd.edu/
+#   - Orth et al. (2011). Mol Syst Biol. doi:10.1038/msb.2011.65
+
+version: "1.0"
+
+media:
+  M9:
+    description: "M9 minimal salts medium with glucose"
+    type: "minimal"
+    references:
+      - citation: "Sambrook J, Russell DW (2001). Molecular Cloning: A Laboratory Manual, 3rd ed. Cold Spring Harbor Laboratory Press."
+        note: "Standard M9 minimal medium formulation"
+      - citation: "Neidhardt FC, Bloch PL, Smith DF (1974). Culture medium for enterobacteria. J Bacteriol 119(3):736-747."
+        doi: "10.1128/jb.119.3.736-747.1974"
+        note: "Original composition for E. coli growth studies"
+      - citation: "Orth JD et al. (2011). A comprehensive genome-scale reconstruction of Escherichia coli metabolism. Mol Syst Biol 7:535."
+        doi: "10.1038/msb.2011.65"
+        note: "iJO1366 model default exchange constraints"
+
+    components:
+      # Carbon source
+      glucose:
+        exchange_id: "EX_glc__D_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "Primary carbon source, typical uptake rate for E. coli"
+
+      # Nitrogen source
+      ammonium:
+        exchange_id: "EX_nh4_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "Primary nitrogen source in M9"
+
+      # Phosphate buffer
+      phosphate:
+        exchange_id: "EX_pi_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From Na2HPO4/KH2PO4 buffer system"
+
+      # Sulfate
+      sulfate:
+        exchange_id: "EX_so4_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From MgSO4"
+
+      # Oxygen (aerobic conditions)
+      oxygen:
+        exchange_id: "EX_o2_e"
+        flux: -20.0
+        unit: "mmol/gDW/h"
+        notes: "Aerobic growth, approximately 2x glucose uptake"
+        reference: "Varma A, Palsson BO (1994). Appl Environ Microbiol 60:3724-3731"
+
+      # Water and protons (unlimited)
+      water:
+        exchange_id: "EX_h2o_e"
+        flux: -1000.0
+        unit: "mmol/gDW/h"
+        notes: "Effectively unlimited, not rate-limiting"
+
+      protons:
+        exchange_id: "EX_h_e"
+        flux: -1000.0
+        unit: "mmol/gDW/h"
+        notes: "Effectively unlimited, pH buffered"
+
+      # Essential trace metals (M9 salts)
+      iron_ferrous:
+        exchange_id: "EX_fe2_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "Essential for cytochromes and electron transport"
+
+      iron_ferric:
+        exchange_id: "EX_fe3_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "Alternative iron source"
+
+      calcium:
+        exchange_id: "EX_ca2_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "Required for cell wall stability"
+
+      magnesium:
+        exchange_id: "EX_mg2_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "Essential cofactor, from MgSO4"
+
+      potassium:
+        exchange_id: "EX_k_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From KH2PO4"
+
+      sodium:
+        exchange_id: "EX_na1_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From Na2HPO4 and NaCl"
+
+      chloride:
+        exchange_id: "EX_cl_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From NaCl and CaCl2"
+
+      manganese:
+        exchange_id: "EX_mn2_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "Trace element for enzyme cofactors"
+
+      zinc:
+        exchange_id: "EX_zn2_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "Trace element for metalloenzymes"
+
+      copper:
+        exchange_id: "EX_cu2_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "Trace element for oxidases"
+
+      cobalt:
+        exchange_id: "EX_cobalt2_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "Required for vitamin B12 biosynthesis"
+
+      molybdate:
+        exchange_id: "EX_mobd_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "Cofactor for molybdoenzymes"
+
+      # CO2 (product, unlimited export)
+      carbon_dioxide:
+        exchange_id: "EX_co2_e"
+        flux: -1000.0
+        unit: "mmol/gDW/h"
+        notes: "Can be taken up for carboxylation reactions"
+
+  LB:
+    description: "Lysogeny Broth (LB) rich medium"
+    type: "rich"
+    references:
+      - citation: "Bertani G (1951). Studies on lysogenesis. I. The mode of phage liberation by lysogenic Escherichia coli. J Bacteriol 62(3):293-300."
+        doi: "10.1128/jb.62.3.293-300.1951"
+        note: "Original LB medium formulation"
+      - citation: "Sezonov G, Joseleau-Petit D, D'Ari R (2007). Escherichia coli physiology in Luria-Bertani broth. J Bacteriol 189(23):8746-8749."
+        doi: "10.1128/JB.01368-07"
+        note: "Characterization of LB medium composition and E. coli growth"
+      - citation: "Miller JH (1972). Experiments in Molecular Genetics. Cold Spring Harbor Laboratory Press."
+        note: "Standard LB formulation for molecular biology"
+
+    notes: |
+      LB is a nutritionally rich medium containing tryptone (enzymatic digest of casein),
+      yeast extract, and NaCl. It provides all 20 amino acids plus nucleotides, vitamins,
+      and trace elements. Growth rate is typically higher than minimal medium but
+      metabolic overflow can occur at high growth rates.
+
+    components:
+      # Carbon source (glucose typically not added to standard LB)
+      glucose:
+        exchange_id: "EX_glc__D_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "Added glucose for enhanced growth (LB-glucose variant)"
+
+      # Nitrogen from peptides/amino acids
+      ammonium:
+        exchange_id: "EX_nh4_e"
+        flux: -1000.0
+        unit: "mmol/gDW/h"
+        notes: "Effectively unlimited from amino acid catabolism"
+
+      phosphate:
+        exchange_id: "EX_pi_e"
+        flux: -1000.0
+        unit: "mmol/gDW/h"
+        notes: "Available from yeast extract"
+
+      sulfate:
+        exchange_id: "EX_so4_e"
+        flux: -1000.0
+        unit: "mmol/gDW/h"
+        notes: "Available from yeast extract and amino acids"
+
+      oxygen:
+        exchange_id: "EX_o2_e"
+        flux: -20.0
+        unit: "mmol/gDW/h"
+        notes: "Aerobic growth conditions"
+
+      water:
+        exchange_id: "EX_h2o_e"
+        flux: -1000.0
+        unit: "mmol/gDW/h"
+        notes: "Unlimited"
+
+      protons:
+        exchange_id: "EX_h_e"
+        flux: -1000.0
+        unit: "mmol/gDW/h"
+        notes: "Unlimited"
+
+      # All 20 standard amino acids (from tryptone and yeast extract)
+      alanine:
+        exchange_id: "EX_ala__L_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From tryptone digest"
+
+      arginine:
+        exchange_id: "EX_arg__L_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From tryptone digest"
+
+      asparagine:
+        exchange_id: "EX_asn__L_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From tryptone digest"
+
+      aspartate:
+        exchange_id: "EX_asp__L_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From tryptone digest"
+
+      cysteine:
+        exchange_id: "EX_cys__L_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From tryptone digest"
+
+      glutamine:
+        exchange_id: "EX_gln__L_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From tryptone digest"
+
+      glutamate:
+        exchange_id: "EX_glu__L_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From tryptone digest"
+
+      glycine:
+        exchange_id: "EX_gly_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From tryptone digest"
+
+      histidine:
+        exchange_id: "EX_his__L_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From tryptone digest"
+
+      isoleucine:
+        exchange_id: "EX_ile__L_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From tryptone digest"
+
+      leucine:
+        exchange_id: "EX_leu__L_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From tryptone digest"
+
+      lysine:
+        exchange_id: "EX_lys__L_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From tryptone digest"
+
+      methionine:
+        exchange_id: "EX_met__L_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From tryptone digest"
+
+      phenylalanine:
+        exchange_id: "EX_phe__L_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From tryptone digest"
+
+      proline:
+        exchange_id: "EX_pro__L_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From tryptone digest"
+
+      serine:
+        exchange_id: "EX_ser__L_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From tryptone digest"
+
+      threonine:
+        exchange_id: "EX_thr__L_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From tryptone digest"
+
+      tryptophan:
+        exchange_id: "EX_trp__L_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From tryptone digest"
+
+      tyrosine:
+        exchange_id: "EX_tyr__L_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From tryptone digest"
+
+      valine:
+        exchange_id: "EX_val__L_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From tryptone digest"
+
+  M9_anaerobic:
+    description: "M9 minimal medium under anaerobic conditions"
+    type: "minimal"
+    references:
+      - citation: "Unden G, Bongaerts J (1997). Alternative respiratory pathways of Escherichia coli: energetics and transcriptional regulation. Biochim Biophys Acta 1320(3):217-234."
+        doi: "10.1016/s0005-2728(97)00034-0"
+        note: "E. coli anaerobic respiration pathways"
+
+    components:
+      glucose:
+        exchange_id: "EX_glc__D_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "Primary carbon source"
+
+      ammonium:
+        exchange_id: "EX_nh4_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "Nitrogen source"
+
+      phosphate:
+        exchange_id: "EX_pi_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "Phosphate buffer"
+
+      sulfate:
+        exchange_id: "EX_so4_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "Sulfur source"
+
+      # No oxygen - strictly anaerobic
+      oxygen:
+        exchange_id: "EX_o2_e"
+        flux: 0.0
+        unit: "mmol/gDW/h"
+        notes: "Blocked - anaerobic conditions"
+
+      water:
+        exchange_id: "EX_h2o_e"
+        flux: -1000.0
+        unit: "mmol/gDW/h"
+        notes: "Unlimited"
+
+      protons:
+        exchange_id: "EX_h_e"
+        flux: -1000.0
+        unit: "mmol/gDW/h"
+        notes: "Unlimited"
+
+      # Essential ions (same as aerobic M9)
+      iron_ferrous:
+        exchange_id: "EX_fe2_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "Essential trace metal"
+
+      calcium:
+        exchange_id: "EX_ca2_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "Essential ion"
+
+      magnesium:
+        exchange_id: "EX_mg2_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "Essential cofactor"
+
+      potassium:
+        exchange_id: "EX_k_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "Essential ion"
+
+      sodium:
+        exchange_id: "EX_na1_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "Essential ion"
+
+      carbon_dioxide:
+        exchange_id: "EX_co2_e"
+        flux: -1000.0
+        unit: "mmol/gDW/h"
+        notes: "Available for carboxylation"
+
+  RPMI:
+    description: "RPMI 1640 medium for mammalian cell culture"
+    type: "rich"
+    references:
+      - citation: "Moore GE, Gerner RE, Franklin HA (1967). Culture of normal human leukocytes. JAMA 199(8):519-524."
+        doi: "10.1001/jama.1967.03120080053007"
+        note: "Original RPMI medium development"
+      - citation: "Jain M, et al. (2012). Metabolite profiling identifies a key role for glycine in rapid cancer cell proliferation. Science 336(6084):1040-1044."
+        doi: "10.1126/science.1218595"
+        note: "Metabolic analysis of cancer cells in RPMI"
+
+    notes: |
+      RPMI 1640 is commonly used for mammalian cell culture, particularly for
+      lymphocytes and cancer cell lines. This simplified representation
+      includes key nutrients; full composition requires supplementation with
+      serum (FBS).
+
+    components:
+      glucose:
+        exchange_id: "EX_glc__D_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "Standard glucose supplementation"
+
+      glutamine:
+        exchange_id: "EX_gln__L_e"
+        flux: -5.0
+        unit: "mmol/gDW/h"
+        notes: "Critical nitrogen source for mammalian cells"
+
+      oxygen:
+        exchange_id: "EX_o2_e"
+        flux: -20.0
+        unit: "mmol/gDW/h"
+        notes: "Aerobic conditions"
+
+      phosphate:
+        exchange_id: "EX_pi_e"
+        flux: -10.0
+        unit: "mmol/gDW/h"
+        notes: "From buffer system"
+
+      water:
+        exchange_id: "EX_h2o_e"
+        flux: -1000.0
+        unit: "mmol/gDW/h"
+        notes: "Unlimited"
+
+      protons:
+        exchange_id: "EX_h_e"
+        flux: -1000.0
+        unit: "mmol/gDW/h"
+        notes: "Unlimited"

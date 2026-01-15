@@ -1,0 +1,50 @@
+{
+  "benchmark_metadata": {
+    "dataset_name": "Reference Validation Set",
+    "pipeline": "carveme",
+    "started_at": "2025-01-14T12:00:00+00:00",
+    "media_preset": "M9",
+    "reproducible_mode": false
+  },
+  "environment": {
+    "tool_versions": {
+      "localgem": "2.0.0",
+      "carveme": "1.6.0",
+      "python": "3.10.12"
+    }
+  },
+  "summary": {
+    "total_organisms": 1,
+    "successful_builds": 1,
+    "failed_builds": 0,
+    "success_rate": 1.0,
+    "mean_build_time_sec": 145.2,
+    "mean_memote_score": 68.0,
+    "mean_gpr_coverage": 0.82,
+    "mean_growth_accuracy": 1.0
+  },
+  "organisms": [
+    {
+      "name": "Clostridium botulinum",
+      "success": true,
+      "error": null,
+      "build_time_sec": 145.2,
+      "peak_memory_mb": 2450.5,
+      "memote_total": 68.0,
+      "memote_consistency": 52.1,
+      "memote_annotation": 85.4,
+      "metrics": {
+        "num_reactions": 2924,
+        "num_metabolites": 1845,
+        "num_genes": 3650,
+        "num_reactions_with_gpr": 2397,
+        "gpr_coverage": 0.8197,
+        "num_exchange_reactions": 315,
+        "fba_objective": 0.425,
+        "fba_status": "optimal"
+      },
+      "growth_accuracy": 1.0,
+      "model_checksum": "sha256:a1b2c3d4e5f6..."
+    }
+  ]
+}

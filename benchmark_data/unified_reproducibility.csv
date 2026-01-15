@@ -1,0 +1,6 @@
+genome,pipeline,mode,n_runs,jaccard_mean,jaccard_std,jaccard_min,jaccard_max,objective_cv,num_rxns_mean,num_rxns_std,exact_hash_all_equal,growth_agreement_mean,growth_agreement_min,exchange_sign_agreement_mean,num_diff_reactions,diff_reactions
+ecoli_k12,carveme,fast,10,1.0,0.0,1.0,1.0,0.0,4270,0.0,True,1.0,1.0,1.0,0,
+pseudomonas_aeruginosa,carveme,fast,10,1.0,0.0,1.0,1.0,0.0,3882,0.0,True,1.0,1.0,1.0,0,
+clostridium_botulinum,carveme,fast,10,0.9989,0.0004,0.9986,0.9992,0.0,2924,1.2,False,1.0,1.0,1.0,14,RXN1;RXN2;RXN3
+clostridium_botulinum,carveme,reproducible,10,0.9993,0.0002,0.9990,0.9995,0.0,2926,0.8,False,1.0,1.0,1.0,6,RXN1;RXN2
+ecoli_k12,gapseq,default,3,1.0,0.0,1.0,1.0,0.0,3111,0.0,True,1.0,1.0,1.0,0,
