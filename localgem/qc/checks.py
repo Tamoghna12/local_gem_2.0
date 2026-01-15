@@ -332,6 +332,22 @@ def check_mass_balance(model: Model) -> CheckResult:
         )
 
 
+def check_gpr_coverage(model: Model) -> CheckResult:
+    """Check the coverage of Gene-Protein-Reaction (GPR) rules."""
+    rxns_with_gpr = [r for r in model.reactions if r.gene_reaction_rule and r.gene_reaction_rule.strip()]
+    total_rxns = len(model.reactions)
+    
+    coverage = (len(rxns_with_gpr) / total_rxns) * 100.0 if total_rxns > 0 else 0.0
+    
+    return CheckResult(
+        name="gpr_coverage",
+        passed=coverage > 70.0,
+        message=f"GPR coverage: {coverage:.1f}% ({len(rxns_with_gpr)}/{total_rxns} reactions)",
+        severity="info" if coverage > 70.0 else "warning",
+        data={"coverage_pct": coverage, "with_gpr": len(rxns_with_gpr), "total": total_rxns}
+    )
+
+
 def generate_quality_score(
     model: Model | Path,
     memote_score: float | None = None,
@@ -343,19 +359,10 @@ def generate_quality_score(
     Scoring Weights:
     - FBA Feasibility: 20 pts (Critical)
     - Biomass Presence: 20 pts (Critical)
+    - GPR Coverage: 10 pts
     - Mass/Charge Balance: 20 pts
     - Dead-end Metabolites: 10 pts
-    - MEMOTE Score: 30 pts (if available)
-
-    If MEMOTE score is not available, the weights are normalized to 100
-    without it (i.e., the other components sum to 100).
-
-    Args:
-        model: COBRApy model or path.
-        memote_score: MEMOTE total score (0-100), if available.
-
-    Returns:
-        Dictionary with 'total_score' and 'components'.
+    - MEMOTE Score: 20 pts (if available)
     """
     if isinstance(model, Path):
         model = cobra.io.read_sbml_model(str(model))
@@ -372,22 +379,18 @@ def generate_quality_score(
     scores["biomass"] = 20.0 if bio_check.passed else 0.0
     max_scores["biomass"] = 20.0
 
-    # 2. Consistency Checks (Balance)
+    # 2. Annotation (GPR)
+    gpr_check = check_gpr_coverage(model)
+    scores["gpr_coverage"] = (gpr_check.data["coverage_pct"] / 100.0) * 10.0
+    max_scores["gpr_coverage"] = 10.0
+
+    # 3. Consistency Checks (Balance)
     mass_check = check_mass_balance(model)
     charge_check = check_charge_balance(model)
     
-    # Simple heuristic: 10 pts each. If fail, maybe partial credit? 
-    # For now, binary pass/fail for simplicity or ratio of balanced rxns.
-    # Check returns "X reactions with imbalance".
-    
-    # Calculate mass score
     if mass_check.passed:
         scores["mass_balance"] = 10.0
     else:
-        # Penalize based on count? 
-        # Check result message is string, data has list. 
-        # Let's be strict: fail = 0 for now, or maybe 5 if < 10 errors?
-        # Safe default: 0
         scores["mass_balance"] = 0.0
     max_scores["mass_balance"] = 10.0
 
@@ -397,22 +400,18 @@ def generate_quality_score(
         scores["charge_balance"] = 0.0
     max_scores["charge_balance"] = 10.0
 
-    # 3. Connectivity (Dead ends)
+    # 4. Connectivity (Dead ends)
     dead_end_check = check_no_dead_ends(model)
     if dead_end_check.passed:
         scores["connectivity"] = 10.0
     else:
-        # Dead ends are common in draft models. Don't zero out completely.
-        # Maybe scaled by % of metabolites?
-        # For simplicity, if check fails (some dead ends found), give 5 pts.
         scores["connectivity"] = 5.0
     max_scores["connectivity"] = 10.0
 
-    # 4. MEMOTE
+    # 5. MEMOTE
     if memote_score is not None:
-        # Scale 0-100 to 0-30
-        scores["memote"] = (memote_score / 100.0) * 30.0
-        max_scores["memote"] = 30.0
+        scores["memote"] = (memote_score / 100.0) * 20.0
+        max_scores["memote"] = 20.0
     
     # Calculate Total
     total_raw = sum(scores.values())
@@ -428,6 +427,7 @@ def generate_quality_score(
         "details": {
             "fba_feasible": fba_check.passed,
             "biomass_found": bio_check.passed,
+            "gpr_coverage_pct": gpr_check.data["coverage_pct"],
             "mass_balance_passed": mass_check.passed,
             "charge_balance_passed": charge_check.passed,
             "dead_ends_passed": dead_end_check.passed,
